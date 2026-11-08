@@ -141,7 +141,12 @@ export default function oxc({
         return;
       }
       for (const [fileName, chunk] of Object.entries(bundle)) {
-        if (chunk.type !== "chunk" || !chunk.facadeModuleId || !filter(chunk.facadeModuleId)) {
+        if (
+          chunk.type !== "chunk" ||
+          !chunk.facadeModuleId ||
+          chunk.facadeModuleId.startsWith("\0") ||
+          !filter(chunk.facadeModuleId)
+        ) {
           continue;
         }
 
