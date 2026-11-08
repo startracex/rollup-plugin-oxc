@@ -37,10 +37,10 @@ importers:
         specifier: ^0.76.0
         version: 0.76.0
       oxlint:
-        specifier: ^1.91.0
+        specifier: ^1.92.0
         version: 1.92.0
       rollup:
-        specifier: ^4.67.5
+        specifier: ^4.68.0
         version: 4.68.0
       typescript:
         specifier: ^7.0.2

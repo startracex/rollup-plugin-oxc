@@ -21,8 +21,8 @@
     "@startracex/dev-config": "^0.7.0",
     "@types/node": "^26.6.6",
     "oxfmt": "^0.76.0",
-    "oxlint": "^1.91.0",
-    "rollup": "^4.67.5",
+    "oxlint": "^1.92.0",
+    "rollup": "^4.68.0",
     "typescript": "^7.0.2"
   },
   "exports": {

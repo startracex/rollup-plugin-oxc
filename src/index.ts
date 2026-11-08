@@ -83,7 +83,7 @@ export default function oxc({
   const filter = createFilter(include, exclude);
   if (typeof tsconfig === "string") {
     try {
-      tsconfig = parseTsconfig(tsconfig)
+      tsconfig = parseTsconfig(tsconfig);
     } catch {
       tsconfig = {};
     }
