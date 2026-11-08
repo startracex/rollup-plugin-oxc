@@ -8,7 +8,7 @@ import migrate, { type CompilerOptions } from "./migrate.ts";
 import { readFile as fsReadFile } from "node:fs/promises";
 import { Resolver } from "./resolver.ts";
 import { DTS, fixExt, getDtsExt, emitDts } from "./dts.ts";
-import { parse } from "tsconfck";
+import { parseTsconfig } from "get-tsconfig";
 
 const defaultMinifyOptions: MinifyOptions = {
   sourcemap: true,
@@ -70,7 +70,7 @@ export type Options = Partial<{
   _fs: Partial<RollupFsModule>;
 }>;
 
-export default async function oxc({
+export default function oxc({
   tsconfig = "tsconfig.json",
   include = [/\.(js|mjs|cjs|jsx|ts|mts|cts|tsx)$/],
   exclude,
@@ -79,13 +79,11 @@ export default async function oxc({
   transform: transformOptions = {},
   minify: minifyOptions,
   _fs: fs = {},
-}: Options = {}): Promise<Plugin> {
+}: Options = {}): Plugin {
   const filter = createFilter(include, exclude);
   if (typeof tsconfig === "string") {
     try {
-      tsconfig = (await parse(tsconfig)).tsconfig as {
-        compilerOptions: CompilerOptions;
-      };
+      tsconfig = parseTsconfig(tsconfig)
     } catch {
       tsconfig = {};
     }

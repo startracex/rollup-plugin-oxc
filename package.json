@@ -11,10 +11,10 @@
   },
   "dependencies": {
     "@rollup/pluginutils": "^5.5.1",
+    "get-tsconfig": "^4.14.3",
     "oxc-minify": "^0.157.0",
     "oxc-resolver": "^11.24.2",
     "oxc-transform": "^0.157.0",
-    "tsconfck": "^3.1.6",
     "tsconfig-migrate": "^0.3.0"
   },
   "devDependencies": {
