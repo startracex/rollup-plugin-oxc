@@ -52,7 +52,6 @@ export const emitDts = ({
 export class DTS {
   options: IsolatedDeclarationsOptions = {};
   disabled = false;
-  cache: Set<string> = new Set();
   sourceRoot?: string;
   inlineSources?: boolean;
   constructor(ido: boolean | IsolatedDeclarationsOptions = true, co: CompilerOptions = {}) {

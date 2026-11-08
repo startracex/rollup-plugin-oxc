@@ -110,6 +110,7 @@ export default function oxc({
     declarationOptions ?? (transformOptions || {}).typescript?.declaration ?? true,
     tsconfigCompilerOptions,
   );
+  const dtsCache = new Set<string>();
   return {
     name: "oxc",
     resolveId(id: string, importer?: string) {
@@ -150,12 +151,12 @@ export default function oxc({
         }
         const declarationPath = fixExt(fileName, dtsExt);
 
-        const assertPath = join(dir, declarationPath);
-        if (dtsFactory.cache.has(assertPath)) {
+        const assetPath = join(dir, declarationPath);
+        if (dtsCache.has(assetPath)) {
           continue;
         }
 
-        dtsFactory.cache.add(assertPath);
+        dtsCache.add(assetPath);
         const relativePath = relative(pathResolve(dir, fileName), chunk.facadeModuleId).replaceAll(
           "\\",
           "/",
