@@ -12,15 +12,15 @@
   "dependencies": {
     "@rollup/pluginutils": "^5.5.1",
     "get-tsconfig": "^4.14.3",
-    "oxc-minify": "^0.157.0",
+    "oxc-minify": "^0.160.0",
     "oxc-resolver": "^11.24.2",
-    "oxc-transform": "^0.157.0",
+    "oxc-transform": "^0.160.0",
     "tsconfig-migrate": "^0.3.0"
   },
   "devDependencies": {
     "@startracex/dev-config": "^0.7.0",
     "@types/node": "^26.6.6",
-    "oxfmt": "^0.76.0",
+    "oxfmt": "^0.80.0",
     "oxlint": "^1.92.0",
     "rollup": "^4.68.0",
     "typescript": "^7.0.2"
